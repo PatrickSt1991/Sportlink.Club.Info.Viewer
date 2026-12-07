@@ -24,7 +24,7 @@
     "@vue/test-utils": "^2.5.1",
     "core-js": "^3.41.0",
     "jsdom": "^29.1.1",
-    "terser": "^5.39.0",
+    "terser": "^5.51.4",
     "vite": "^8.3.5",
     "vitest": "^5.0.5",
     "whatwg-fetch": "^3.6.20"
