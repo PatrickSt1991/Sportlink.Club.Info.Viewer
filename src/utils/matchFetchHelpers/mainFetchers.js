@@ -44,22 +44,28 @@ export function getPreMatchWindow(now = new Date()) {
   return { from, to };
 }
 
+/** Days ahead the next-match screen looks for each team's next match. */
+export const NEXT_MATCH_DAYS = 60;
+
 /**
  * Programma ('info') or uitslagen ('results'). Returns processed rows; throws on failure.
+ *
+ * @param {{ days?: number }} options  override the programmaDagen/uitslagDagen window
  */
-export async function fetchMatches(fetchType, config) {
+export async function fetchMatches(fetchType, config, { days } = {}) {
   const appCreds = resolveAppCreds(config);
-  const url = fetchType === 'info' ? getMatchInfoUrl(config, appCreds) : getMatchResultsUrl(config, appCreds);
+  const windowConfig = days ? { ...config, programmaDagen: days, uitslagDagen: days } : config;
+  const url = fetchType === 'info' ? getMatchInfoUrl(windowConfig, appCreds) : getMatchResultsUrl(windowConfig, appCreds);
   const data = await loadJson(url, config, appCreds);
-  const { now, dateThreshold } = getDateThreshold(fetchType, config);
+  const { now, dateThreshold } = getDateThreshold(fetchType, windowConfig);
 
   switch (config.connectionType) {
     case 'Sportlink API':
-      return processSportlinkApiData(data, fetchType, dateThreshold, now);
+      return processSportlinkApiData(data, fetchType, dateThreshold, now, config);
     case 'Sportlink Proxy':
-      return processSportlinkProxyData(data, fetchType, dateThreshold, now, appCreds);
+      return processSportlinkProxyData(data, fetchType, dateThreshold, now, appCreds, config);
     case 'Nevobo Proxy':
-      return processNevoboProxyData(data, fetchType, dateThreshold, now);
+      return processNevoboProxyData(data, fetchType, dateThreshold, now, config);
     default:
       return [];
   }

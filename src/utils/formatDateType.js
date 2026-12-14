@@ -45,3 +45,9 @@ export const formatTime = (date) => {
     };
     return new Date(date).toLocaleString('nl-NL', options);
   };
+
+/** Short weekday + date, e.g. "za 18 okt". */
+export const formatDay = (date) =>
+    new Date(date)
+        .toLocaleDateString('nl-NL', { weekday: 'short', day: 'numeric', month: 'short' })
+        .replace(/\./g, '');

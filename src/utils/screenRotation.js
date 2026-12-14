@@ -1,12 +1,16 @@
 /**
- * Automatic screen switching: programma → uitslagen → (standen) → programma …
+ * Automatic screen switching: programma → (volgende wedstrijd) → uitslagen → (standen) → programma …
  * The pre-match screen is a "live" screen and is not part of the rotation, but
  * switching away from it lands on the programma screen.
  */
-export const ROTATION = ['/match-info', '/match-results', '/standings'];
+export const ROTATION = ['/match-info', '/next-match', '/match-results', '/standings'];
 
 export function rotationScreens(config) {
-  return ROTATION.filter((path) => path !== '/standings' || !!config?.standingPoolId);
+  return ROTATION.filter((path) => {
+    if (path === '/standings') return !!config?.standingPoolId;
+    if (path === '/next-match') return !!config?.nextMatchInRotation;
+    return true;
+  });
 }
 
 /** Next route in the rotation, or `null` when switching is disabled or pointless. */

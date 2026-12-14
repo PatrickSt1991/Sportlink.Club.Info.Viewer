@@ -13,6 +13,8 @@ Neem een kijkje in de [online versie](https://clubinfoboard.madebypatrick.nl/)
 - 🗓️ **Komende wedstrijden**
 - ✅ **Uitslagen**
 - 🧾 **Wedstrijdinformatie**, inclusief kleedkamer- en veldindeling (voor de komende 3 uur)
+- ⏭️ **Volgende wedstrijd** van elk team, met een eigen tekst (bijv. de wedstrijdbalsponsor)
+- 🏆 **Standen**
 
 De app is geoptimaliseerd voor gebruik op Smart TV's, tablets én computers of laptops – ideaal voor elk scherm binnen uw vereniging!
 
@@ -29,8 +31,17 @@ De app is geoptimaliseerd voor gebruik op Smart TV's, tablets én computers of l
 - **Automatisch scrollende weergave**  
   Lange lijsten met informatie worden soepel gescrold.
 
+- **Vier stijlen, jouw clubkleuren**  
+  Klassiek (de vertrouwde tabel op een sportfoto), Modern (kaarten), Compact (lijst) en Donker. Kies je clubkleuren, lettertype en hoekafronding en zie het resultaat direct in een live voorbeeld. De tekst op je clubkleuren blijft altijd goed leesbaar (WCAG AA).
+
+- **Tabel, kaarten of lijst**  
+  Elke stijl heeft een eigen standaardweergave; je kunt hem ook zelf kiezen. Alle weergaven scrollen automatisch en draaien mee in de schermrotatie, ook op Samsung-TV's.
+
+- **Alleen jouw teams**  
+  Toon op een scherm alleen de wedstrijden van bijvoorbeeld de jeugd of één elftal.
+
 - **Fallback voor teamlogo's**  
-  Indien een specifiek teamlogo ontbreekt, wordt het standaard clublogo getoond.
+  Ontbreekt een clublogo, dan tonen de kaarten en lijsten de initialen van de club; de klassieke tabel toont het standaardlogo.
 
 - **Volledig configureerbaar**  
   Van weergave-opties en huisstijl tot data-instellingen – alles is naar wens aan te passen.  

@@ -77,29 +77,216 @@ button:focus-visible {
   outline-offset: 2px;
 }
 
-/* ─── App root ────────────────────────────────────────────── */
+/* ═══════════════════════════════════════════════════════════════════════════
+   Display theme
+   ───────────────────────────────────────────────────────────────────────────
+   Every colour, font, radius, spacing and shadow of the display screens is a
+   --scv-* custom property on the app root (.scv-root). The defaults below are
+   the classic look; presets override them with [data-scv-theme] and the
+   light/dark palette with [data-scv-scheme]. Club colours, font and radius
+   from the settings arrive as inline variables on the same element.
+
+   Samsung TVs (Tizen 5, Chromium 56) support custom properties but not CSS
+   Grid, flexbox gap, inset or min()/max(): layouts below use flexbox with
+   margins and only switch to grid inside @supports.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ─── Tokens: classic preset, light palette ──────────────────────────────── */
+.scv-root {
+  /* Typography */
+  --scv-font: 'Inter', system-ui, -apple-system, Helvetica, Arial, sans-serif;
+  --scv-font-size: 18px;
+  --scv-title-size: 26px;
+  --scv-small-size: 13px;
+
+  /* Shape and spacing */
+  --scv-radius: 0px;
+  --scv-card-radius: 8px;
+  --scv-gap: 16px;
+  --scv-row-pad-y: 18px;
+  --scv-row-pad-x: 10px;
+  --scv-team-pad-x: 16px;
+  --scv-logo-size: 56px;
+
+  /* Club colours (inline from the settings) */
+  --scv-primary: #1d4ed8;
+  --scv-primary-contrast: #ffffff;
+  --scv-accent: #f59e0b;
+  --scv-accent-contrast: #0f172a;
+
+  /* Palette: light */
+  --scv-canvas: transparent;
+  --scv-surface: #ffffff;
+  --scv-surface-alt: #f1f5f9;
+  --scv-text: #0f172a;
+  --scv-text-muted: #475569;
+  --scv-border: rgba(15, 23, 42, 0.12);
+  --scv-panel-bg: rgba(255, 255, 255, 0.94);
+  --scv-panel-text: #0f172a;
+  --scv-message-bg: rgba(255, 255, 255, 0.92);
+  --scv-message-text: #1e293b;
+  --scv-empty-text: #334155;
+  --scv-empty-muted: #64748b;
+  --scv-empty-shape: rgba(0, 0, 0, 0.08);
+  --scv-on-bg: rgba(255, 255, 255, 0.92);
+  --scv-on-bg-muted: #94a3b8;
+  --scv-win: #15803d;
+  --scv-loss: #b91c1c;
+  --scv-draw: #475569;
+
+  /* Depth */
+  --scv-shadow: 0 4px 24px rgba(0, 0, 0, 0.18);
+  --scv-shadow-panel: 0 3px 16px rgba(0, 0, 0, 0.22);
+  --scv-row-shadow: 0 3px 18px rgba(0, 0, 0, 0.55);
+  --scv-row-border: 3px solid rgba(0, 0, 0, 0.35);
+  --scv-text-shadow: 0 1px 4px rgba(0, 0, 0, 0.50);
+  --scv-header-border: 2px solid rgba(255, 255, 255, 0.18);
+  --scv-header-overlay: rgba(255, 255, 255, 0.14);
+  --scv-col-separator: inset -1px 0 0 rgba(0, 0, 0, 0.20);
+
+  /* Classic table columns (inline from the "Kolommen" settings) */
+  --scv-col-left-bg: #b40808;
+  --scv-col-left-text: #ffffff;
+  --scv-col-left-mid-bg: #000000;
+  --scv-col-left-mid-text: #ffffff;
+  --scv-col-mid-bg: #de0b0b;
+  --scv-col-mid-text: #ffffff;
+  --scv-col-right-mid-bg: #000000;
+  --scv-col-right-mid-text: #ffffff;
+  --scv-col-right-bg: #b40808;
+  --scv-col-right-text: #ffffff;
+  --scv-own-bg: #1a5c1a;
+  --scv-own-text: #ffffff;
+}
+
+/* ─── Palette: dark ──────────────────────────────────────────────────────── */
+.scv-root[data-scv-scheme="dark"] {
+  --scv-canvas: #0b1220;
+  --scv-surface: #1e293b;
+  --scv-surface-alt: #0f172a;
+  --scv-text: #f1f5f9;
+  --scv-text-muted: #cbd5e1;
+  --scv-border: rgba(241, 245, 249, 0.14);
+  --scv-panel-bg: rgba(15, 23, 42, 0.94);
+  --scv-panel-text: #f1f5f9;
+  --scv-message-bg: rgba(15, 23, 42, 0.92);
+  --scv-message-text: #e2e8f0;
+  --scv-empty-text: #e2e8f0;
+  --scv-empty-muted: #cbd5e1;
+  --scv-empty-shape: rgba(255, 255, 255, 0.12);
+  --scv-win: #4ade80;
+  --scv-loss: #f87171;
+  --scv-draw: #cbd5e1;
+}
+
+/* ─── Preset: classic (image background, no canvas) ──────────────────────── */
+.scv-root[data-scv-theme="classic"] {
+  --scv-canvas: transparent;
+}
+
+/* ─── Presets: modern, compact and dark share the card-style mapping ─────── */
+.scv-root[data-scv-theme="modern"],
+.scv-root[data-scv-theme="compact"],
+.scv-root[data-scv-theme="dark"] {
+  --scv-on-bg: var(--scv-text);
+  --scv-on-bg-muted: var(--scv-text-muted);
+  --scv-panel-bg: var(--scv-surface);
+  --scv-panel-text: var(--scv-text);
+  --scv-message-bg: var(--scv-surface);
+  --scv-message-text: var(--scv-text);
+  --scv-empty-text: var(--scv-text);
+  --scv-empty-muted: var(--scv-text-muted);
+  --scv-text-shadow: none;
+  --scv-header-border: 0;
+  --scv-header-overlay: transparent;
+  --scv-col-separator: none;
+  --scv-row-shadow: none;
+  --scv-row-border: 1px solid var(--scv-border);
+
+  --scv-col-left-bg: var(--scv-surface-alt);
+  --scv-col-left-text: var(--scv-text);
+  --scv-col-left-mid-bg: var(--scv-surface);
+  --scv-col-left-mid-text: var(--scv-text);
+  --scv-col-mid-bg: var(--scv-primary);
+  --scv-col-mid-text: var(--scv-primary-contrast);
+  --scv-col-right-mid-bg: var(--scv-surface);
+  --scv-col-right-mid-text: var(--scv-text);
+  --scv-col-right-bg: var(--scv-surface-alt);
+  --scv-col-right-text: var(--scv-text);
+}
+
+/* Sizes are for a TV seen from a distance. */
+.scv-root[data-scv-theme="modern"],
+.scv-root[data-scv-theme="dark"] {
+  --scv-radius: 14px;
+  --scv-card-radius: 14px;
+  --scv-font-size: 20px;
+  --scv-title-size: 28px;
+  --scv-small-size: 14px;
+  --scv-gap: 20px;
+  --scv-row-pad-y: 16px;
+  --scv-logo-size: 56px;
+  --scv-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 16px rgba(15, 23, 42, 0.10);
+  --scv-shadow-panel: var(--scv-shadow);
+}
+
+.scv-root[data-scv-theme="compact"] {
+  --scv-radius: 6px;
+  --scv-card-radius: 8px;
+  --scv-font-size: 17px;
+  --scv-title-size: 22px;
+  --scv-small-size: 13px;
+  --scv-gap: 12px;
+  --scv-row-pad-y: 10px;
+  --scv-row-pad-x: 8px;
+  --scv-team-pad-x: 12px;
+  --scv-logo-size: 32px;
+  --scv-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+  --scv-shadow-panel: var(--scv-shadow);
+}
+
+/* ─── App root ────────────────────────────────────────────────────────────── */
 #app {
   max-width: 1600px;
   margin: 0 auto;
   text-align: center;
 }
 
-/* ─── Top bar ─────────────────────────────────────────────── */
-#topbar {
+.scv-root {
+  box-sizing: border-box;
+  min-height: 100vh;
+  background: var(--scv-canvas);
+  color: var(--scv-on-bg);
+  font-family: var(--scv-font);
+}
+.scv-root:not([data-scv-theme="classic"]) {
+  padding: var(--scv-gap);
+}
+
+/* ─── Top bar ─────────────────────────────────────────────────────────────── */
+#topbar,
+.scv-topbar {
   margin: 0;
   padding: 15px 32px;
   text-align: center;
   font-weight: 700;
-  font-size: 26px;
-  color: #0f172a;
-  background: rgba(255, 255, 255, 0.94);
-  box-shadow: 0 3px 16px rgba(0, 0, 0, 0.22);
+  font-size: var(--scv-title-size);
+  color: var(--scv-panel-text);
+  background: var(--scv-panel-bg);
+  box-shadow: var(--scv-shadow-panel);
+}
+.scv-root:not([data-scv-theme="classic"]) #topbar,
+.scv-root:not([data-scv-theme="classic"]) .scv-topbar {
+  border-radius: var(--scv-radius);
+  margin-bottom: var(--scv-gap);
+  padding: 12px var(--scv-gap);
 }
 
-/* ─── Match container ─────────────────────────────────────── */
-#rcorners_matchinfo_fixed {
+/* ─── Match container ─────────────────────────────────────────────────────── */
+#rcorners_matchinfo_fixed,
+.scv-matches {
   width: 100%;
-  font-size: 18px;
+  font-size: var(--scv-font-size);
   font-weight: 600;
   position: relative;
 }
@@ -110,57 +297,59 @@ button:focus-visible {
   letter-spacing: 0.07em;
   margin-bottom: 0;
   position: relative;
-  border-bottom: 2px solid rgba(255, 255, 255, 0.18);
+  border-bottom: var(--scv-header-border);
 }
 
-/* White tint overlay so header reads as a distinct label strip */
+/* Tint overlay so the header reads as a distinct label strip */
 .match-header::after {
   content: '';
   position: absolute;
-  inset: 0;
-  background: rgba(255, 255, 255, 0.14);
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: var(--scv-header-overlay);
   pointer-events: none;
 }
 
-/* ─── Match entry rows ────────────────────────────────────── */
+/* ─── Table rows ──────────────────────────────────────────────────────────── */
 .matchEntry {
   display: flex;
   align-items: stretch;
-  border-bottom: 3px solid rgba(0, 0, 0, 0.35);
-  box-shadow: 0 3px 18px rgba(0, 0, 0, 0.55);
+  border-bottom: var(--scv-row-border);
+  box-shadow: var(--scv-row-shadow);
 }
 
-/* All box columns — no font-size here so each context (header/data)
-   inherits cleanly: header gets 13px/500, data gets 18px/600 */
+/* No font-size here so header and data rows inherit cleanly */
 .matchCol {
   font-size: inherit;
   font-weight: inherit;
   display: flex;
   align-items: center;
   justify-content: center;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.50);
-  box-shadow: inset -1px 0 0 rgba(0, 0, 0, 0.20);
+  text-shadow: var(--scv-text-shadow);
+  box-shadow: var(--scv-col-separator);
 }
 
 .col-date {
   width: 10%;
-  padding: 18px 10px;
+  padding: var(--scv-row-pad-y) var(--scv-row-pad-x);
   letter-spacing: 0.03em;
 }
 
 .col-team {
   width: 45%;
-  padding: 18px 16px;
+  padding: var(--scv-row-pad-y) var(--scv-team-pad-x);
 }
 
 .col-mid {
   width: 20%;
-  padding: 18px 10px;
+  padding: var(--scv-row-pad-y) var(--scv-row-pad-x);
 }
 
 .col-comp {
   width: 15%;
-  padding: 18px 10px;
+  padding: var(--scv-row-pad-y) var(--scv-row-pad-x);
   letter-spacing: 0.04em;
 }
 
@@ -169,7 +358,34 @@ button:focus-visible {
   box-shadow: none;
 }
 
-/* ─── Club logo ───────────────────────────────────────────── */
+/* Column colours */
+.scv-sec-left      { background: var(--scv-col-left-bg);      color: var(--scv-col-left-text); }
+.scv-sec-left-mid  { background: var(--scv-col-left-mid-bg);  color: var(--scv-col-left-mid-text); }
+.scv-sec-mid       { background: var(--scv-col-mid-bg);       color: var(--scv-col-mid-text); }
+.scv-sec-right-mid { background: var(--scv-col-right-mid-bg); color: var(--scv-col-right-mid-text); }
+.scv-sec-right     { background: var(--scv-col-right-bg);     color: var(--scv-col-right-text); }
+.matchEntry > .scv-own-team { background: var(--scv-own-bg); color: var(--scv-own-text); font-weight: 700; }
+
+/* Card-style presets: one rounded block instead of separate shadowed rows */
+.scv-root:not([data-scv-theme="classic"]) .scv-table {
+  border-radius: var(--scv-radius);
+  overflow: hidden;
+  box-shadow: var(--scv-shadow);
+  background: var(--scv-surface);
+}
+.scv-root:not([data-scv-theme="classic"]) .match-header {
+  background: var(--scv-primary);
+  color: var(--scv-primary-contrast);
+}
+.scv-root:not([data-scv-theme="classic"]) .match-header > * {
+  background: transparent !important;
+  color: inherit !important;
+}
+.scv-root:not([data-scv-theme="classic"]) .matchEntry:last-child {
+  border-bottom: 0;
+}
+
+/* ─── Club logo ───────────────────────────────────────────────────────────── */
 /* Wrapper div owns the background colour and the fixed slot size */
 .clublogo-wrap {
   flex: 0 0 64px;
@@ -180,22 +396,40 @@ button:focus-visible {
   justify-content: center;
 }
 
-/* The actual <img> sits inside the wrapper */
 .clublogo {
-  width: 56px;
-  height: 56px;
+  width: var(--scv-logo-size);
+  height: var(--scv-logo-size);
   display: block;
   object-fit: contain;
   object-position: center;
 }
 
-/* ─── Scrolling container ─────────────────────────────────── */
+.scv-logo {
+  flex: 0 0 auto;
+}
+.scv-logo--initials {
+  display: -webkit-inline-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--scv-logo-size);
+  height: var(--scv-logo-size);
+  border-radius: 50%;
+  color: #ffffff;
+  font-size: calc(var(--scv-logo-size) * 0.36);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-shadow: none;
+}
+
+/* ─── Scrolling container ─────────────────────────────────────────────────── */
 .scrollingContainer {
   overflow-y: hidden;
   position: relative;
 }
 
-/* ─── Fade transition ─────────────────────────────────────── */
+/* ─── Fade transition ─────────────────────────────────────────────────────── */
 .fade-enter-active,
 .fade-leave-active {
   transition: opacity 0.4s var(--ease);
@@ -206,29 +440,32 @@ button:focus-visible {
   opacity: 0;
 }
 
-/* ─── Loading / error state ───────────────────────────────── */
-#noMatchMessage {
+/* ─── Loading / error state ───────────────────────────────────────────────── */
+#noMatchMessage,
+.scv-message {
   text-align: center;
-  background: rgba(255, 255, 255, 0.92);
-  color: #1e293b;
+  background: var(--scv-message-bg);
+  color: var(--scv-message-text);
   padding: 32px 20px;
   box-sizing: border-box;
   width: 100%;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18);
+  box-shadow: var(--scv-shadow);
+  border-radius: var(--scv-radius);
 }
 
-#noMatchMessage h1 {
+#noMatchMessage h1,
+.scv-message h1 {
   font-size: 1.3em;
   font-weight: 600;
   margin: 0;
-  color: #0f172a;
+  color: var(--scv-panel-text);
 }
 
-/* ─── Empty state ─────────────────────────────────────────── */
+/* ─── Empty state ─────────────────────────────────────────────────────────── */
 .no-matches-container {
   text-align: center;
   padding: 2.5rem 1rem 2rem;
-  color: #334155;
+  color: var(--scv-empty-text);
 }
 
 .calendar-icon {
@@ -248,21 +485,34 @@ button:focus-visible {
   width: 100%;
   height: 100%;
   background: rgba(0, 0, 0, 0.05);
-  border: 1px solid rgba(0, 0, 0, 0.10);
+  border: 1px solid var(--scv-border);
   padding: 14px;
   box-sizing: border-box;
   position: relative;
 }
 
 .empty-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-content: space-between;
   height: 100%;
 }
-
 .grid-cell {
-  background: rgba(0, 0, 0, 0.08);
+  width: 28%;
+  height: 28%;
+  background: var(--scv-empty-shape);
+}
+@supports (display: grid) {
+  .empty-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-gap: 8px;
+  }
+  .grid-cell {
+    width: auto;
+    height: auto;
+  }
 }
 
 .calendar-spine {
@@ -278,24 +528,29 @@ button:focus-visible {
   margin: 0 0 0.5rem;
   font-size: 1.1em;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--scv-panel-text);
 }
 
 .calp {
   margin: 0;
   font-size: 0.88em;
-  color: #64748b;
+  color: var(--scv-empty-muted);
   line-height: 1.65;
 }
 
-/* ─── Sponsor bar ─────────────────────────────────────────── */
+/* ─── Sponsor bar ─────────────────────────────────────────────────────────── */
 .sponsor-bar-container {
   overflow: hidden;
   width: 100%;
   display: flex;
   flex-direction: column;
-  background: rgba(255, 255, 255, 0.94);
+  background: var(--scv-panel-bg);
   box-shadow: 0 -3px 16px rgba(0, 0, 0, 0.22);
+}
+.scv-root:not([data-scv-theme="classic"]) .sponsor-bar-container {
+  margin-top: var(--scv-gap);
+  border-radius: var(--scv-radius);
+  box-shadow: var(--scv-shadow);
 }
 
 .sponsor-bar {
@@ -324,13 +579,292 @@ button:focus-visible {
 .copyright {
   font-size: 12px;
   font-weight: 400;
-  color: #94a3b8;
+  color: var(--scv-on-bg-muted);
   text-align: center;
   padding: 6px 20px 8px;
   margin: 0;
-  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  border-top: 1px solid var(--scv-border);
+}
+.scv-root[data-scv-theme="classic"] .copyright {
+  border-top-color: rgba(0, 0, 0, 0.08);
 }
 
 .copyright a {
   color: inherit;
 }
+
+/* ─── Shared bits ─────────────────────────────────────────────────────────── */
+.scv-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.scv-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--scv-surface-alt);
+  color: var(--scv-text-muted);
+  font-size: var(--scv-small-size);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+.scv-badge + .scv-badge { margin-left: 8px; }
+.scv-badge--side {
+  background: var(--scv-accent);
+  color: var(--scv-accent-contrast);
+}
+
+.scv-chip {
+  display: inline-block;
+  margin: 3px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--scv-surface-alt);
+  color: var(--scv-text);
+  font-size: var(--scv-small-size);
+}
+.scv-chip__label { color: var(--scv-text-muted); font-weight: 500; margin-right: 6px; }
+.scv-chip__value { font-weight: 700; }
+
+.scv-score,
+.scv-time {
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* ─── Cards layout ────────────────────────────────────────────────────────── */
+/* Flexbox for Chromium 56; CSS Grid where the browser has it. */
+.scv-card-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  margin: 0 calc(var(--scv-gap) / -2);
+  text-align: left;
+}
+.scv-card-grid > .scv-card {
+  width: calc(33.333% - var(--scv-gap));
+  margin: calc(var(--scv-gap) / 2);
+}
+@media (max-width: 1200px) {
+  .scv-card-grid > .scv-card { width: calc(50% - var(--scv-gap)); }
+}
+@media (max-width: 760px) {
+  .scv-card-grid > .scv-card { width: calc(100% - var(--scv-gap)); }
+}
+@supports (display: grid) {
+  .scv-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    grid-gap: var(--scv-gap);
+    margin: 0;
+  }
+  .scv-card-grid > .scv-card {
+    width: auto;
+    margin: 0;
+  }
+  @media (max-width: 480px) {
+    .scv-card-grid { grid-template-columns: 1fr; }
+  }
+}
+.scv-root[data-scv-theme="classic"] .scv-card-grid {
+  padding: var(--scv-gap);
+  margin: 0;
+}
+
+.scv-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  padding: var(--scv-gap);
+  background: var(--scv-surface);
+  color: var(--scv-text);
+  border: 1px solid var(--scv-border);
+  border-radius: var(--scv-card-radius);
+  box-shadow: var(--scv-shadow);
+  font-size: var(--scv-font-size);
+  font-weight: 500;
+}
+.scv-card > * + * { margin-top: calc(var(--scv-gap) * 0.75); }
+
+.scv-card__title {
+  margin: 0;
+  font-size: 1.15em;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--scv-text);
+}
+
+.scv-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  color: var(--scv-text-muted);
+  font-size: 0.85em;
+  font-weight: 600;
+}
+.scv-card__date { margin-right: auto; padding-right: 8px; }
+.scv-card__date::first-letter,
+.scv-list-item__day::first-letter { text-transform: uppercase; }
+
+.scv-card__body {
+  display: flex;
+  align-items: center;
+}
+
+.scv-card__team {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.scv-card__team .scv-logo { margin-bottom: 8px; }
+.scv-card__name {
+  font-weight: 700;
+  line-height: 1.25;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  max-width: 100%;
+}
+
+.scv-card__center {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 var(--scv-gap);
+  padding: 8px 14px;
+  border-radius: var(--scv-radius);
+  background: var(--scv-primary);
+  color: var(--scv-primary-contrast);
+  min-width: 84px;
+}
+.scv-card__center .scv-score,
+.scv-card__center .scv-time {
+  font-size: 1.5em;
+  line-height: 1.1;
+}
+.scv-card__center-label {
+  font-size: var(--scv-small-size);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.9;
+}
+
+.scv-card__details {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-left: -3px;
+  margin-right: -3px;
+}
+
+.scv-card__note {
+  margin-bottom: 0;
+  padding-top: calc(var(--scv-gap) * 0.5);
+  border-top: 1px solid var(--scv-border);
+  color: var(--scv-text-muted);
+  font-size: 0.85em;
+  text-align: center;
+}
+
+/* Result colouring from the own club's point of view */
+.scv-match--winst .scv-card__center { background: var(--scv-win); color: #ffffff; }
+.scv-match--gelijk .scv-card__center { background: var(--scv-draw); color: #ffffff; }
+.scv-match--verlies .scv-card__center { background: var(--scv-loss); color: #ffffff; }
+.scv-root[data-scv-scheme="dark"] .scv-match--winst .scv-card__center,
+.scv-root[data-scv-scheme="dark"] .scv-match--gelijk .scv-card__center,
+.scv-root[data-scv-scheme="dark"] .scv-match--verlies .scv-card__center { color: #0f172a; }
+
+/* ─── List layout ─────────────────────────────────────────────────────────── */
+.scv-list {
+  background: var(--scv-surface);
+  color: var(--scv-text);
+  border: 1px solid var(--scv-border);
+  border-radius: var(--scv-radius);
+  box-shadow: var(--scv-shadow);
+  overflow: hidden;
+  text-align: left;
+}
+.scv-root[data-scv-theme="classic"] .scv-list {
+  margin: var(--scv-gap);
+}
+
+.scv-list-item {
+  display: flex;
+  align-items: center;
+  padding: var(--scv-row-pad-y) var(--scv-gap);
+  border-bottom: 1px solid var(--scv-border);
+  font-size: var(--scv-font-size);
+  font-weight: 500;
+}
+.scv-list-item:last-child { border-bottom: 0; }
+.scv-list-item:nth-child(even) { background: var(--scv-surface-alt); }
+
+.scv-list-item__when {
+  flex: 0 0 auto;
+  min-width: 96px;
+  margin-right: var(--scv-gap);
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.scv-list-item__day {
+  color: var(--scv-text-muted);
+  font-size: 0.85em;
+}
+.scv-list-item__time { font-weight: 800; font-variant-numeric: tabular-nums; }
+
+.scv-list-item__teams {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.scv-list-item__team {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  --scv-logo-size: calc(var(--scv-font-size) * 1.5);
+}
+.scv-list-item__team + .scv-list-item__team { margin-top: 4px; }
+.scv-list-item__team .scv-logo { margin-right: 10px; }
+.scv-list-item__name {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.scv-list-item__end {
+  flex: 0 0 auto;
+  margin-left: var(--scv-gap);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.scv-list-item__end .scv-score {
+  padding: 2px 12px;
+  border-radius: var(--scv-radius);
+  background: var(--scv-primary);
+  color: var(--scv-primary-contrast);
+}
+.scv-match--winst .scv-list-item__end .scv-score { background: var(--scv-win); color: #ffffff; }
+.scv-match--verlies .scv-list-item__end .scv-score { background: var(--scv-loss); color: #ffffff; }
+.scv-match--gelijk .scv-list-item__end .scv-score { background: var(--scv-draw); color: #ffffff; }
+.scv-root[data-scv-scheme="dark"] .scv-match--winst .scv-list-item__end .scv-score,
+.scv-root[data-scv-scheme="dark"] .scv-match--verlies .scv-list-item__end .scv-score,
+.scv-root[data-scv-scheme="dark"] .scv-match--gelijk .scv-list-item__end .scv-score { color: #0f172a; }
+.scv-list-item__sub {
+  color: var(--scv-text-muted);
+  font-size: var(--scv-small-size);
+}
+.scv-list-item__rooms { font-weight: 700; font-variant-numeric: tabular-nums; }

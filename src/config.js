@@ -228,6 +228,7 @@ export const HOME_SCREENS = {
   'Wedstrijd Programma': '/match-info',
   'Wedstrijd Uitslagen': '/match-results',
   'Team Standen': '/standings',
+  'Volgende Wedstrijd': '/next-match',
 };
 
 export const AVAILABLE_HOME_SCREENS = Object.keys(HOME_SCREENS).filter(
@@ -280,6 +281,19 @@ export const defaultConfig = {
   displayHeight: 0,
   scrollSpeed: 2,
   standingColWidths: { pos: 52, stat: 44, goal: 44, pts: 52 },
+  // Theme (see src/theme/themes.js). 'classic' keeps the original look.
+  theme: 'classic',
+  themeMode: 'light',
+  primaryColor: '#1d4ed8',
+  accentColor: '#f59e0b',
+  fontFamily: 'default',
+  borderRadius: '',
+  layout: '',
+  // Only show matches of these teams, e.g. "JO11-1, Heren 1" (empty = all)
+  teamFilter: '',
+  // Next-match screen
+  nextMatchInRotation: false,
+  nextMatchText: '',
 };
 
 /** Hash-router base. The app is always served relative to its own index.html. */

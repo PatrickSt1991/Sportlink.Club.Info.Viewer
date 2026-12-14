@@ -1,7 +1,86 @@
 <template>
   <div class="styling-container" id="configTop">
+    <h2>Stijl</h2>
 
-    <!-- Live preview -->
+    <!-- Theme -->
+    <p class="section-label">Thema</p>
+    <div class="form-group">
+      <label for="scv-theme">Stijl:</label>
+      <select id="scv-theme" v-model="config.theme" class="theme-select">
+        <option v-for="(preset, key) in THEMES" :key="key" :value="key">{{ preset.label }}</option>
+      </select>
+    </div>
+    <p class="hint">{{ THEME_HINTS[themeKey] }}</p>
+
+    <div class="form-group">
+      <label for="scv-mode">Licht of donker:</label>
+      <select id="scv-mode" v-model="config.themeMode" class="theme-select" :disabled="themeKey === 'dark'">
+        <option value="light">Licht</option>
+        <option value="dark">Donker</option>
+        <option value="auto">Automatisch</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Primaire kleur:</label>
+      <div class="color-input-wrapper">
+        <input type="color" :value="config.primaryColor" aria-label="Primaire kleur" @input="updateColor('primaryColor', $event.target.value)">
+        <input type="text" v-model="config.primaryColor" placeholder="#RRGGBB" @blur="validateColor('primaryColor', DEFAULT_PRIMARY)">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Accentkleur:</label>
+      <div class="color-input-wrapper">
+        <input type="color" :value="config.accentColor" aria-label="Accentkleur" @input="updateColor('accentColor', $event.target.value)">
+        <input type="text" v-model="config.accentColor" placeholder="#RRGGBB" @blur="validateColor('accentColor', DEFAULT_ACCENT)">
+      </div>
+    </div>
+    <p class="hint">De tekstkleur op je clubkleuren wordt automatisch gekozen, zodat alles goed leesbaar blijft.</p>
+
+    <div class="form-group">
+      <label for="scv-font">Lettertype:</label>
+      <select id="scv-font" v-model="config.fontFamily" class="theme-select">
+        <option v-for="(label, key) in FONT_LABELS" :key="key" :value="key">{{ label }}</option>
+      </select>
+    </div>
+
+    <div class="form-group layout-row">
+      <label for="scv-radius" class="vis-label">Hoekafronding:</label>
+      <input id="scv-radius" type="number" v-model="config.borderRadius" min="0" max="32" placeholder="stijl" class="small-number">
+      <span class="unit">px</span>
+    </div>
+
+    <div class="form-group">
+      <label for="scv-layout">Weergave:</label>
+      <select id="scv-layout" v-model="config.layout" class="theme-select">
+        <option value="">Volgt de stijl</option>
+        <option value="table">Tabel</option>
+        <option value="cards">Kaarten</option>
+        <option value="list">Lijst</option>
+      </select>
+    </div>
+
+    <div class="preview-head">
+      <span class="section-label">Live voorbeeld</span>
+      <select v-model="previewKind" class="theme-select preview-select" aria-label="Voorbeeldscherm">
+        <option value="program">Programma</option>
+        <option value="results">Uitslagen</option>
+        <option value="prematch">Informatie</option>
+      </select>
+    </div>
+    <div class="theme-preview">
+      <MatchView
+        :kind="previewKind"
+        :columns="PREVIEW_COLUMNS[previewKind]"
+        :rows="previewRows"
+        preview
+      />
+    </div>
+    <p class="hint">Voorbeeldgegevens. De achtergrondafbeelding hoort bij Klassiek; de andere stijlen hebben een effen achtergrond.</p>
+
+    <!-- Classic columns -->
+    <hr/>
+    <p class="section-label">Kolommen (Klassiek)</p>
     <div class="matchEntry">
       <div v-if="config.columnVisible?.left !== false"
            :style="{ background: config.leftBoxColor, color: config.leftBoxText, flex: config.columnWidths?.left ?? 2 }">Links</div>
@@ -50,7 +129,31 @@
 </template>
 
 <script setup>
+import { computed, ref } from 'vue';
+import MatchView from '@/components/MatchView.vue';
+import { PREMATCH_COLUMNS, PROGRAM_COLUMNS, RESULT_COLUMNS } from '@/components/matchColumns';
+import { DEMO_ROWS } from '@/preview/demoData';
 import { useConfigStore } from '@/stores/configStore';
+import { DEFAULT_ACCENT, DEFAULT_PRIMARY, THEMES, normalizeTheme } from '@/theme/themes';
+
+const THEME_HINTS = {
+  classic: 'De vertrouwde tabel op je achtergrondafbeelding, met de kolomkleuren hieronder.',
+  modern: 'Kaarten met afgeronde hoeken, logo\'s en je clubkleuren.',
+  compact: 'Een rustige lijst waarin veel wedstrijden tegelijk passen.',
+  dark: 'Kaarten op een donkere achtergrond.',
+};
+
+const FONT_LABELS = {
+  default: 'Standaard',
+  serif: 'Schreef',
+  rounded: 'Afgerond',
+  condensed: 'Smal',
+};
+
+const PREVIEW_COLUMNS = { program: PROGRAM_COLUMNS, results: RESULT_COLUMNS, prematch: PREMATCH_COLUMNS };
+
+const previewKind = ref('program');
+const previewRows = computed(() => DEMO_ROWS[previewKind.value]().slice(0, 2));
 
 const SECTIONS = {
   left:     { label: 'Links',         bg: 'leftBoxColor',     text: 'leftBoxText',     bgDefault: '#b40808', textDefault: '#ffffff' },
@@ -61,6 +164,7 @@ const SECTIONS = {
 };
 
 const { config } = useConfigStore();
+const themeKey = computed(() => normalizeTheme(config.theme));
 
 function updateColor(field, value) {
   config[field] = value.toUpperCase();
@@ -81,6 +185,82 @@ function validateColor(field, fallback) {
   background: rgba(255, 255, 255, 0.94);
   color: #1e293b;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+}
+
+h2 {
+  margin: 0 0 16px;
+  font-size: 1.2em;
+  font-weight: 700;
+  color: #0f172a;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.hint {
+  margin: -4px 0 12px;
+  font-size: 0.8em;
+  color: #64748b;
+  text-align: left;
+}
+
+.theme-select {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 10px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 0.9em;
+  font-family: inherit;
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.theme-select:disabled {
+  opacity: 0.6;
+}
+
+.unit {
+  font-size: 0.85em;
+  color: #475569;
+}
+
+.preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 18px 0 8px;
+}
+
+.preview-head .section-label {
+  margin: 0;
+}
+
+.preview-select {
+  flex: 0 0 auto;
+}
+
+/* The preview uses the real display components; the page background is the
+   classic image, the other styles get their own canvas. */
+.theme-preview {
+  max-height: 420px;
+  overflow: hidden;
+  padding: 10px;
+  border-radius: 8px;
+  background: var(--scv-canvas);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  margin-bottom: 8px;
+}
+
+/* One card per row in the narrow settings column. */
+.theme-preview :deep(.scv-card-grid) {
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+
+.theme-preview :deep(.scv-card-grid > .scv-card) {
+  width: auto;
+  margin: 0 0 10px;
 }
 
 hr {
