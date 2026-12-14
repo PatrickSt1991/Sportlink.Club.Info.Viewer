@@ -31,10 +31,9 @@
 </template>
 
 <script setup>
-import { onMounted, onUnmounted, ref, watch } from 'vue';
+import { onMounted, onUnmounted, ref } from 'vue';
 import { useConfigStore } from '@/stores/configStore';
 import { useSponsorStore } from '@/stores/sponsorStore';
-import { applyBackground } from '@/utils/background';
 import { IS_TIZEN } from '@/utils/platform';
 import { APP_VERSION } from '@/config';
 
@@ -75,14 +74,8 @@ function handleClubSelected(club) {
   showClubSelectPopup.value = false;
 }
 
-watch(
-  () => [config.selectedBackground, config.customBackgroundUrl],
-  () => applyBackground(config)
-);
-
 onMounted(async () => {
   sponsorStore.load();
-  applyBackground(config);
 
   if (config.connectionType !== 'Sportlink API') {
     await fetchCorsStatus();
