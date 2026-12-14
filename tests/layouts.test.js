@@ -70,6 +70,7 @@ describe('themes and layouts', () => {
     expect(wrapper.find('.scv-card').exists()).toBe(false);
     expect(root.attributes('style')).toContain('--scv-col-left-bg: #b40808');
     expect(document.documentElement.getAttribute('style')).toContain('url(');
+    expect(wrapper.find('.app-version').text()).toMatch(/^v\d+\.\d+\.\d+$/);
     wrapper.unmount();
   });
 

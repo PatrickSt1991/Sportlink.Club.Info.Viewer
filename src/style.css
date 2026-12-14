@@ -593,6 +593,12 @@ button:focus-visible {
   color: inherit;
 }
 
+.app-version {
+  display: block;
+  margin-top: 2px;
+  opacity: 0.8;
+}
+
 /* ─── Shared bits ─────────────────────────────────────────────────────────── */
 .scv-visually-hidden {
   position: absolute !important;

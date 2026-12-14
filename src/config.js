@@ -296,5 +296,9 @@ export const defaultConfig = {
   nextMatchText: '',
 };
 
+/** Version from package.json, injected at build time. */
+// eslint-disable-next-line no-undef
+export const APP_VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : 'dev';
+
 /** Hash-router base. The app is always served relative to its own index.html. */
 export const BASE_URL = './';
