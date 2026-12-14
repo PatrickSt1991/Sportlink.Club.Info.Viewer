@@ -5,7 +5,7 @@
  * https://opensource.org/licenses/MIT
  *
  * public repository:
- * https://github.com/PatrickSt1991/Sportlink.Club.Info.Viewer
+ * https://github.com/PatrickSt1991/Clubscherm
  */
 import 'core-js/stable';
 import 'regenerator-runtime/runtime';

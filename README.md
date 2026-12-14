@@ -1,6 +1,6 @@
 # 🏟️ Sportlink Club Viewer
 
-<img src="https://github.com/PatrickSt1991/Sportlink.Club.Info.Viewer/blob/main/.screenshots/sport-team-manager-logo.svg" width="250" height="250" />
+<img src="https://github.com/PatrickSt1991/Clubscherm/blob/main/.screenshots/sport-team-manager-logo.svg" width="250" height="250" />
 
 Welkom bij **Sportlink Club Viewer** – dé oplossing voor sportverenigingen om wedstrijdinformatie real-time en overzichtelijk te tonen op schermen binnen de club, zoals in de kantine of op een Smart TV.   
 Neem een kijkje in de [online versie](https://clubscherm.madebypatrick.nl/)
@@ -67,7 +67,7 @@ Gebruik de [online versie](https://clubscherm.madebypatrick.nl/) direct in je br
 ### 🖥️ On-premise (eigen hosting)
 
 Host de applicatie zelf op je server of Raspberry Pi.  
-📦 [Download de nieuwste versie (.zip)](https://github.com/PatrickSt1991/Sportlink.Club.Info.Viewer/releases/latest)  
+📦 [Download de nieuwste versie (.zip)](https://github.com/PatrickSt1991/Clubscherm/releases/latest)  
 🛠️ Pak het zip-bestand uit en plaats `index.html` en de `assets`-map op je webserver.  
 ✅ Volledige controle over hosting en configuratie  
 ❌ Geen automatische updates  
@@ -76,8 +76,8 @@ Host de applicatie zelf op je server of Raspberry Pi.
 ### 📺 Samsung Smart TV-app (Tizen)
 
 Installeer de app rechtstreeks op een Samsung Smart TV.  
-📦 [Download de nieuwste versie (.wgt)](https://github.com/PatrickSt1991/Sportlink.Club.Info.Viewer/releases/latest)  
-📖 [Bekijk de installatiehandleiding](https://github.com/PatrickSt1991/Sportlink.Club.Info.Viewer/blob/main/docs/tizen_install.md)  
+📦 [Download de nieuwste versie (.wgt)](https://github.com/PatrickSt1991/Clubscherm/releases/latest)  
+📖 [Bekijk de installatiehandleiding](https://github.com/PatrickSt1991/Clubscherm/blob/main/docs/tizen_install.md)  
 ✅ Native ervaring op TV  
 ❌ Geen automatische updates  
 🚧 Beperkte offline ondersteuning  
@@ -85,7 +85,7 @@ Installeer de app rechtstreeks op een Samsung Smart TV.
 ### 📺 WordPress Plugin
 
 Installeer de app rechtstreeks in je WordPress site 
-📦 [Download de nieuwste versie (.zip)](https://github.com/PatrickSt1991/Sportlink.Club.Info.Viewer.WordPress/releases/latest)  
+📦 [Download de nieuwste versie (.zip)](https://github.com/PatrickSt1991/Clubscherm.WordPress/releases/latest)  
 ✅ Native ervaring op je site  
 ❌ Geen automatische updates  
 🚧 Geen offline ondersteuning  
@@ -93,7 +93,7 @@ Installeer de app rechtstreeks in je WordPress site
 ### 🧱 Zelf bouwen (ontwikkelaarsoptie)
 
 Kloon de repository en bouw je eigen versie van de app.  
-🔗 [Bekijk de broncode op GitHub](https://github.com/PatrickSt1991/Sportlink.Club.Info.Viewer)  
+🔗 [Bekijk de broncode op GitHub](https://github.com/PatrickSt1991/Clubscherm)  
 🛠️ Benodigdheden: Node.js 20.19+ en npm  
 📦 Webversie: `npm run build` (uitvoer in `dist/`)  
 📺 Samsung TV: `npm run build:tizen` (uitvoer in `dist-tizen/`, inclusief `config.xml`)  
@@ -110,7 +110,7 @@ Iedereen kan de software gebruiken en aanpassen naar eigen wensen.
 
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/M4M71JOT9R)
 
-<img src="https://raw.githubusercontent.com/PatrickSt1991/Sportlink.Club.Info.Viewer/main/src/assets/ko-fi-qr.webp" width="120" alt="Ko-fi QR code" />
+<img src="https://raw.githubusercontent.com/PatrickSt1991/Clubscherm/main/src/assets/ko-fi-qr.webp" width="120" alt="Ko-fi QR code" />
 
 ---
 
@@ -124,8 +124,8 @@ De applicatie ondersteunt meerdere methoden om sportgegevens op te halen:
 | **Sportlink Proxy** | Inloggen met gebruikersnaam en wachtwoord, zoals bij de Voetbal.nl app       | **Gratis**      |
 | **Nevobo Proxy**    | Publieke data, geen inlog vereist                                            | **Gratis**      |
 
-Meer uitleg over het instellen van deze gegevensbronnen vindt u op de [instellingenpagina]([./settings.md](https://github.com/PatrickSt1991/Sportlink.Club.Info.Viewer/wiki#-instellingen)),  
-of neem een kijkje bij de [voorbeelden](https://github.com/PatrickSt1991/Sportlink.Club.Info.Viewer/wiki/Voorbeelden) voor een visuele indruk van de mogelijkheden.
+Meer uitleg over het instellen van deze gegevensbronnen vindt u op de [instellingenpagina]([./settings.md](https://github.com/PatrickSt1991/Clubscherm/wiki#-instellingen)),  
+of neem een kijkje bij de [voorbeelden](https://github.com/PatrickSt1991/Clubscherm/wiki/Voorbeelden) voor een visuele indruk van de mogelijkheden.
 
 ---
 

@@ -54,7 +54,7 @@ Gebruik de [online versie](https://clubscherm.madebypatrick.nl/) direct in je br
 ### 🖥️ On-premise (eigen hosting)
 
 Host de applicatie zelf op je server of Raspberry Pi.  
-📦 [Download de nieuwste versie (.zip)](https://github.com/PatrickSt1991/Sportlink.Club.Info.Viewer/releases/latest)  
+📦 [Download de nieuwste versie (.zip)](https://github.com/PatrickSt1991/Clubscherm/releases/latest)  
 🛠️ Pak het zip-bestand uit en plaats `index.html` en de `assets`-map op je webserver.  
 ✅ Volledige controle over hosting en configuratie  
 ❌ Geen automatische updates  
@@ -63,8 +63,8 @@ Host de applicatie zelf op je server of Raspberry Pi.
 ### 📺 Samsung Smart TV-app (Tizen)
 
 Installeer de app rechtstreeks op een Samsung Smart TV.  
-📦 [Download de nieuwste versie (.wgt)](https://github.com/PatrickSt1991/Sportlink.Club.Info.Viewer/releases/latest)  
-📖 [Bekijk de installatiehandleiding](https://github.com/PatrickSt1991/Sportlink.Club.Info.Viewer/blob/main/docs/tizen_install.md)  
+📦 [Download de nieuwste versie (.wgt)](https://github.com/PatrickSt1991/Clubscherm/releases/latest)  
+📖 [Bekijk de installatiehandleiding](https://github.com/PatrickSt1991/Clubscherm/blob/main/docs/tizen_install.md)  
 ✅ Native ervaring op TV  
 ❌ Geen automatische updates  
 🚧 Beperkte offline ondersteuning  
@@ -72,7 +72,7 @@ Installeer de app rechtstreeks op een Samsung Smart TV.
 ### 🧱 Zelf bouwen (ontwikkelaarsoptie)
 
 Kloon de repository en bouw je eigen versie van de app.  
-🔗 [Bekijk de broncode op GitHub](https://github.com/PatrickSt1991/Sportlink.Club.Info.Viewer)  
+🔗 [Bekijk de broncode op GitHub](https://github.com/PatrickSt1991/Clubscherm)  
 🛠️ Benodigdheden: Node.js, npm, en een build tool Vite
 📦 Bouw de app met het build-commando (`npm run build`)  
 ✅ Volledige controle over de code en features  

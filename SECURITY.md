@@ -15,7 +15,7 @@ If you discover a vulnerability, please report it privately:
 
 1. **Report privately**
    - Do not disclose the issue publicly until it has been addressed.
-   - Open a [GitHub security advisory](https://github.com/PatrickSt1991/Sportlink.Club.Info.Viewer/security/advisories/new) (preferred), or
+   - Open a [GitHub security advisory](https://github.com/PatrickSt1991/Clubscherm/security/advisories/new) (preferred), or
    - Email **patrick@madebypatrick.nl** with the details.
 
 2. **Response time**
