@@ -44,11 +44,11 @@ Wedstrijd informatie beschikbaar
 ## 📢 Zelf een voorbeeld insturen?
 
 Heb je een opstelling of verbeterde layout die je graag als voorbeeld wilt delen?  
-[Open dan een issue op GitHub](https://github.com/PatrickSt1991/Sportlink.Club.Info.Viewer/issues) of dien een pull request in!
+[Open dan een issue op GitHub](https://github.com/PatrickSt1991/Clubscherm/issues) of dien een pull request in!
 
 ---
 
 ## 🔐 Beveiligingsmeldingen
 
 Heb je een kwetsbaarheid ontdekt?  
-Meld deze dan verantwoord via het [Security Policy-formulier](https://github.com/PatrickSt1991/Sportlink.Club.Info.Viewer/security/policy).
+Meld deze dan verantwoord via het [Security Policy-formulier](https://github.com/PatrickSt1991/Clubscherm/security/policy).

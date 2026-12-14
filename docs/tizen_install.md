@@ -37,7 +37,7 @@ Schrijf dit IP adres ergens op, je bent het later nodig bij stap 2
 
 ## 🔌 Stap 3: Installeren van de app op je TV
 
-1. Ga naar de [ClubInfoViewer](https://github.com/PatrickSt1991/Sportlink.Club.Info.Viewer/releases/latest) en download de meest recente WGT file.
+1. Ga naar de [ClubInfoViewer](https://github.com/PatrickSt1991/Clubscherm/releases/latest) en download de meest recente WGT file.
 2. Download de tool [Jellyfin2Samsung]([https://developer.samsung.com](https://github.com/PatrickSt1991/Samsung-Jellyfin-Installer/releases/latest)).
 3. Pak het zip bestand uit en open Samsung-Jellyfin-Installer.exe
 4. Windows Defender zal een melding geven maar klik op **meer info** en vervolgens op **toch uitvoeren**. (De applicatie heeft geen certificaat want het is open-source en gratis en certificaten zijn duur)

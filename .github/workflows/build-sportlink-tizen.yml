@@ -170,7 +170,7 @@ jobs:
           GH_TOKEN: ${{ secrets.WP_REPO_PAT }}
         run: |
           VERSION=${{ steps.version.outputs.version }}
-          WP_REPO="PatrickSt1991/Sportlink.Club.Info.Viewer.WordPress"
+          WP_REPO="PatrickSt1991/Clubscherm.WordPress"
           WGT_FILE="release/Sportlink-Club-Viewer-v${VERSION}.wgt"
 
           if gh release view "v${VERSION}" --repo "$WP_REPO" > /dev/null 2>&1; then
