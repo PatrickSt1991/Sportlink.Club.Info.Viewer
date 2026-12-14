@@ -17,8 +17,6 @@ import 'vue-toastification/dist/index.css';
 import App from './App.vue';
 import './style.css';
 import router from './router';
-import { useConfigStore } from '@/stores/configStore';
-import { applyBackground } from '@/utils/background';
 
 const toastOptions = {
   transition: 'Vue-Toastification__bounce',
@@ -29,9 +27,6 @@ const toastOptions = {
 
 const app = createApp(App);
 app.use(createPinia());
-
-applyBackground(useConfigStore().config);
-
 app.use(router);
 app.use(Toast, toastOptions);
 app.mount('#app');

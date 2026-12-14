@@ -1,5 +1,6 @@
 <template>
-  <MatchTable
+  <MatchView
+    kind="prematch"
     :columns="PREMATCH_COLUMNS"
     :rows="rows"
     :loading="loading"
@@ -12,7 +13,7 @@
 
 <script setup>
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
-import MatchTable from '@/components/MatchTable.vue';
+import MatchView from '@/components/MatchView.vue';
 import { PREMATCH_COLUMNS } from '@/components/matchColumns';
 import { useMatchData } from '@/composables/useMatchData';
 import { fetchPreMatchInfo } from '@/utils/matchFetchHelpers';
@@ -27,7 +28,7 @@ const { config, rows, loading, error, reload } = useMatchData(
     to.value = result.to;
     return result.rows;
   },
-  { errorMessage: 'Error tijdens het laden van de wedstrijd informatie...' }
+  { errorMessage: 'Error tijdens het laden van de wedstrijd informatie...', teamFilter: true }
 );
 
 const emptyMessage = computed(() => `Er zijn geen wedstrijden gepland tussen ${from.value} en ${to.value}`);

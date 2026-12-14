@@ -115,6 +115,18 @@
         <label class="leftLabel">Sponsoren weergeven:</label>
         <input type="checkbox" v-model="config.activeSponsors">
       </div>
+      <div class="form-group">
+        <label class="leftLabel" for="scv-team-filter">Alleen deze teams:</label>
+        <input id="scv-team-filter" type="text" v-model.trim="config.teamFilter" placeholder="Alle teams, of bijv. JO11-1, Heren 1">
+      </div>
+      <div class="form-group">
+        <label class="leftLabel">Volgende wedstrijd in rotatie:</label>
+        <input type="checkbox" v-model="config.nextMatchInRotation">
+      </div>
+      <div class="form-group" v-if="config.nextMatchInRotation || config.homeScreen === 'Volgende Wedstrijd'">
+        <label class="leftLabel" for="scv-next-text">Tekst bij volgende wedstrijd:</label>
+        <input id="scv-next-text" type="text" v-model="config.nextMatchText" placeholder="Bijv. Wedstrijdbal: Bakkerij Jansen">
+      </div>
   
       <div class="form-group" v-if="corsStatus">
         <div>

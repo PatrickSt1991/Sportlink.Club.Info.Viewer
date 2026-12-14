@@ -15,6 +15,13 @@ describe('screen rotation', () => {
     expect(nextScreen('/standings', cfg)).toBe('/match-info');
   });
 
+  it('adds the next-match screen after programma when enabled', () => {
+    const cfg = { enableScreenSwitch: true, standingPoolId: 'P1', nextMatchInRotation: true };
+    expect(rotationScreens(cfg)).toEqual(['/match-info', '/next-match', '/match-results', '/standings']);
+    expect(nextScreen('/match-info', cfg)).toBe('/next-match');
+    expect(nextScreen('/next-match', cfg)).toBe('/match-results');
+  });
+
   it('leaves the pre-match screen for the programma screen', () => {
     expect(nextScreen('/prematch-info', { enableScreenSwitch: true })).toBe('/match-info');
   });

@@ -1,6 +1,6 @@
 <template>
   <main role="main" class="container-fluid" id="contentBox">
-    <div id="rcorners_matchinfo_fixed">
+    <div id="rcorners_matchinfo_fixed" class="scv-table scv-standings">
       <div v-if="loading" id="noMatchMessage">
         <h1>Stand wordt geladen...</h1>
       </div>
@@ -9,30 +9,36 @@
       </div>
       <template v-else-if="rows.length">
         <div class="matchEntry match-header">
-          <div :style="posStyle">#</div>
-          <div :style="nameStyle">Team</div>
-          <div v-if="cols.totalMatches" :style="statStyle">M</div>
-          <div v-if="cols.won" :style="statStyle">W</div>
-          <div v-if="cols.draw" :style="statStyle">G</div>
-          <div v-if="cols.lost" :style="statStyle">V</div>
-          <div v-if="cols.goalsFor" :style="goalStyle">+</div>
-          <div v-if="cols.goalsAgainst" :style="goalStyle">-</div>
-          <div v-if="cols.goalsDiff" :style="goalStyle">+/-</div>
-          <div v-if="cols.points" :style="ptsStyle">Pts</div>
+          <div class="scv-sec-left" :style="posStyle">#</div>
+          <div class="scv-sec-left-mid" :style="nameStyle">Team</div>
+          <div v-if="cols.totalMatches" class="scv-sec-mid" :style="statStyle">M</div>
+          <div v-if="cols.won" class="scv-sec-mid" :style="statStyle">W</div>
+          <div v-if="cols.draw" class="scv-sec-mid" :style="statStyle">G</div>
+          <div v-if="cols.lost" class="scv-sec-mid" :style="statStyle">V</div>
+          <div v-if="cols.goalsFor" class="scv-goal-for scv-sec-right-mid" :style="goalStyle">+</div>
+          <div v-if="cols.goalsAgainst" class="scv-goal-against scv-sec-right-mid" :style="goalStyle">-</div>
+          <div v-if="cols.goalsDiff" class="scv-sec-right-mid" :style="goalStyle">+/-</div>
+          <div v-if="cols.points" class="scv-sec-right" :style="ptsStyle">Pts</div>
         </div>
 
         <div ref="scrollEl" class="scrollingContainer" :style="{ height: containerHeight }">
-          <div v-for="team in rows" :key="team.PublicTeamId || team.Position" class="matchEntry">
-            <div :style="rowStyle(posStyle, team)">{{ team.Position }}</div>
-            <div :style="rowStyle(nameStyle, team)">{{ team.TeamName }}</div>
-            <div v-if="cols.totalMatches" :style="rowStyle(statStyle, team)">{{ team.TotalMatches }}</div>
-            <div v-if="cols.won" :style="rowStyle(statStyle, team)">{{ team.Won }}</div>
-            <div v-if="cols.draw" :style="rowStyle(statStyle, team)">{{ team.Draw }}</div>
-            <div v-if="cols.lost" :style="rowStyle(statStyle, team)">{{ team.Lost }}</div>
-            <div v-if="cols.goalsFor" :style="rowStyle(goalStyle, team)">{{ team.GoalsFor }}</div>
-            <div v-if="cols.goalsAgainst" :style="rowStyle(goalStyle, team)">{{ team.GoalsAgainst }}</div>
-            <div v-if="cols.goalsDiff" :style="rowStyle(goalStyle, team)">{{ fmtDiff(team.GoalsDifference) }}</div>
-            <div v-if="cols.points" :style="rowStyle(ptsStyle, team)">{{ team.TotalPoints }}</div>
+          <div
+            v-for="team in rows"
+            :key="team.PublicTeamId || team.Position"
+            class="matchEntry scv-standing-row"
+            :class="{ 'scv-standing-row--own': isOwnTeam(team) }"
+            :data-position="team.Position"
+          >
+            <div :class="cellClass('scv-sec-left', team)" :style="posStyle">{{ team.Position }}</div>
+            <div :class="cellClass('scv-sec-left-mid', team)" :style="nameStyle">{{ team.TeamName }}</div>
+            <div v-if="cols.totalMatches" :class="cellClass('scv-sec-mid', team)" :style="statStyle">{{ team.TotalMatches }}</div>
+            <div v-if="cols.won" :class="cellClass('scv-sec-mid', team)" :style="statStyle">{{ team.Won }}</div>
+            <div v-if="cols.draw" :class="cellClass('scv-sec-mid', team)" :style="statStyle">{{ team.Draw }}</div>
+            <div v-if="cols.lost" :class="cellClass('scv-sec-mid', team)" :style="statStyle">{{ team.Lost }}</div>
+            <div v-if="cols.goalsFor" :class="cellClass('scv-goal-for scv-sec-right-mid', team)" :style="goalStyle">{{ team.GoalsFor }}</div>
+            <div v-if="cols.goalsAgainst" :class="cellClass('scv-goal-against scv-sec-right-mid', team)" :style="goalStyle">{{ team.GoalsAgainst }}</div>
+            <div v-if="cols.goalsDiff" :class="cellClass('scv-sec-right-mid', team)" :style="goalStyle">{{ fmtDiff(team.GoalsDifference) }}</div>
+            <div v-if="cols.points" :class="cellClass('scv-sec-right', team)" :style="ptsStyle">{{ team.TotalPoints }}</div>
           </div>
         </div>
       </template>
@@ -62,38 +68,22 @@ const { config, rows, loading, error, reload } = useMatchData(fetchStandings, {
 });
 
 // ── Columns ────────────────────────────────────────────────────────────────
+// Colours come from the --scv-col-* variables (see style.css); widths from the settings.
 
 const cols = computed(() => config.standingColumns);
 const w = computed(() => config.standingColWidths);
 
-const posStyle = computed(() => ({
-  background: config.leftBoxColor, color: config.leftBoxText,
-  flex: `0 0 ${w.value.pos}px`, textAlign: 'center', padding: '14px 8px', fontWeight: '700',
-}));
-const nameStyle = computed(() => ({
-  background: config.leftMidBoxColor, color: config.leftMidBoxText, flex: 1, padding: '14px 16px',
-}));
-const statStyle = computed(() => ({
-  background: config.midBoxColor, color: config.midBoxText,
-  flex: `0 0 ${w.value.stat}px`, textAlign: 'center', padding: '14px 6px',
-}));
-const goalStyle = computed(() => ({
-  background: config.rightMidBoxColor, color: config.rightMidBoxText,
-  flex: `0 0 ${w.value.goal}px`, textAlign: 'center', padding: '14px 6px',
-}));
-const ptsStyle = computed(() => ({
-  background: config.rightBoxColor, color: config.rightBoxText,
-  flex: `0 0 ${w.value.pts}px`, textAlign: 'center', padding: '14px 8px', fontWeight: '700',
-}));
+const posStyle = computed(() => ({ flex: `0 0 ${w.value.pos}px`, textAlign: 'center', padding: '14px 8px', fontWeight: '700' }));
+const nameStyle = { flex: 1, padding: '14px 16px' };
+const statStyle = computed(() => ({ flex: `0 0 ${w.value.stat}px`, textAlign: 'center', padding: '14px 6px' }));
+const goalStyle = computed(() => ({ flex: `0 0 ${w.value.goal}px`, textAlign: 'center', padding: '14px 6px' }));
+const ptsStyle = computed(() => ({ flex: `0 0 ${w.value.pts}px`, textAlign: 'center', padding: '14px 8px', fontWeight: '700' }));
 
 function isOwnTeam(team) {
   return team.LocalTeam === true || String(team.PublicTeamId) === String(config.standingTeamId);
 }
 
-function rowStyle(base, team) {
-  if (!isOwnTeam(team)) return base;
-  return { ...base, background: config.ownTeamBg, color: config.ownTeamText, fontWeight: '700' };
-}
+const cellClass = (base, team) => (isOwnTeam(team) ? `${base} scv-own-team` : base);
 
 const fmtDiff = (n) => (n > 0 ? `+${n}` : n);
 

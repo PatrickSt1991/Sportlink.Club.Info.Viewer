@@ -27,7 +27,7 @@ Daarna zal het authenticatieproces automatisch starten.
   Kies uit de voorgedefinieerde achtergronden of selecteer "Andere URL" om een eigen achtergrondafbeelding in te voeren.
 
 - **Startscherm**  
-  Kies welk scherm als beginscherm getoond moet worden bij het opstarten.
+  Kies welk scherm als beginscherm getoond moet worden bij het opstarten: wedstrijdinformatie, programma, uitslagen, standen of volgende wedstrijd.
 
 - **Accommodatie**  
   Wordt automatisch ingevuld en gebruikt voor het koppelen van thuiswedstrijden.
@@ -42,10 +42,19 @@ Daarna zal het authenticatieproces automatisch starten.
   Na hoeveel seconden moet de informatie over veld- en kleedkamerindeling worden ververst?
 
 - **Automatisch schakelen van weergave**  
-  Schakel in of de applicatie automatisch moet wisselen tussen programma- en uitslagenweergave.
+  Schakel in of de applicatie automatisch moet wisselen tussen programma, (volgende wedstrijd), uitslagen en (standen).
 
 - **Sponsorbalk weergeven**  
   Geef aan of de sponsorbalk zichtbaar moet zijn.
+
+- **Alleen deze teams**  
+  Laat leeg voor alle teams, of vul een of meer teams in, gescheiden door komma's (bijv. `JO11-1, Heren 1`). Een deel van de naam is genoeg: `JO11-1` vindt ook "VV Jouw Club JO11-1". Geldt voor programma, uitslagen, wedstrijdinformatie en volgende wedstrijd.
+
+- **Volgende wedstrijd in rotatie**  
+  Voegt het scherm *Volgende wedstrijd* toe aan de automatische rotatie, na het programma. Het scherm toont per team één kaart met de eerstvolgende wedstrijd (tot 60 dagen vooruit).
+
+- **Tekst bij volgende wedstrijd**  
+  Optionele regel onder elke kaart, bijvoorbeeld `Wedstrijdbal: Bakkerij Jansen`.
 
 - **Proxystatus**  
   De applicatie maakt gebruik van een proxy voor het ophalen van data. Hier wordt weergegeven of deze bijna zijn limiet bereikt.
@@ -54,7 +63,25 @@ Daarna zal het authenticatieproces automatisch starten.
 
 ## 🎨 Styling
 
-Binnen de styling kunt u de kleuren van uw club toepassen op de verschillende kolommen, zowel voor de achtergrond als de tekst.
+### Thema
+
+- **Stijl**
+  - **Klassiek** – de vertrouwde tabel op je achtergrondafbeelding (standaard; bestaande schermen blijven er hetzelfde uitzien).
+  - **Modern** – kaarten met afgeronde hoeken, logo's en je clubkleuren.
+  - **Compact** – een rustige lijst waarin veel wedstrijden tegelijk passen.
+  - **Donker** – kaarten op een donkere achtergrond.
+- **Licht of donker** – licht, donker of automatisch (volgt het apparaat). Bij de stijl Donker is het altijd donker.
+- **Primaire kleur en accentkleur** – je clubkleuren. De tekstkleur erop wordt automatisch gekozen, zodat het contrast altijd voldoet aan WCAG AA.
+- **Lettertype** – standaard, schreef, afgerond of smal. Er worden geen externe lettertypen geladen.
+- **Hoekafronding** – 0 tot 32 pixels; leeg laat de stijl beslissen.
+- **Weergave** – tabel, kaarten of lijst. *Volgt de stijl* kiest tabel bij Klassiek, kaarten bij Modern en Donker en lijst bij Compact.
+- **Live voorbeeld** – toont programma, uitslagen of wedstrijdinformatie met voorbeeldgegevens in de gekozen stijl.
+
+De achtergrondafbeelding hoort bij Klassiek; de andere stijlen hebben een effen achtergrond.
+
+### Kolommen (Klassiek)
+
+Binnen de klassieke stijl kunt u de kleuren van uw club toepassen op de verschillende kolommen, zowel voor de achtergrond als de tekst. De andere stijlen kleuren de tabel met de primaire kleur.
 
 - **Kolomkleuren**:
   - Gebruik het kleurvakje om een kleur te selecteren.

@@ -1,6 +1,7 @@
 import { ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import { useConfigStore } from '@/stores/configStore';
+import { filterByTeams } from '@/utils/teams';
 
 /** The config fields that influence which data a screen shows. */
 export const dataKey = (config) =>
@@ -14,15 +15,17 @@ export const dataKey = (config) =>
     config.programmaDagen,
     config.uitslagDagen,
     config.standingPoolId,
+    config.teamFilter,
   ]);
 
 /**
  * Shared loading/error/redirect logic for the display screens.
  *
  * @param {(config) => Promise<Array>} load   returns the rows for the screen
- * @param {{ isConfigured?: (config) => boolean, errorMessage?: string }} options
+ * @param {{ isConfigured?: (config) => boolean, errorMessage?: string, teamFilter?: boolean }} options
+ *        teamFilter: keep only matches of the teams in config.teamFilter
  */
-export function useMatchData(load, { isConfigured, errorMessage = 'Error tijdens het laden...' } = {}) {
+export function useMatchData(load, { isConfigured, errorMessage = 'Error tijdens het laden...', teamFilter = false } = {}) {
   const store = useConfigStore();
   const router = useRouter();
   const { config } = store;
@@ -35,7 +38,8 @@ export function useMatchData(load, { isConfigured, errorMessage = 'Error tijdens
     loading.value = true;
     error.value = null;
     try {
-      rows.value = await load(config);
+      const loaded = await load(config);
+      rows.value = teamFilter ? filterByTeams(loaded, config.teamFilter) : loaded;
     } catch (err) {
       error.value = errorMessage;
       console.error('Error loading screen data:', err);

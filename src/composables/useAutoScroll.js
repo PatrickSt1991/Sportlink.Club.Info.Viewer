@@ -8,6 +8,7 @@ import { ref, onUnmounted } from 'vue';
  *  - intervalMs:     tick interval (default 100)
  *  - cycles:         after this many full passes `onCyclesComplete` fires (default 2)
  *  - fixedHeight():  when > 0, use this height instead of filling the viewport
+ *  - fillViewport(): when it returns false (and no fixed height), keep the natural height
  *  - onCyclesComplete(): return true when you navigated away; otherwise scrolling restarts
  *  - onIdle():       fires after 1–2 minutes when there is nothing to scroll
  */
@@ -27,9 +28,14 @@ export function useAutoScroll(elRef, options = {}) {
       containerHeight.value = `${fixed}px`;
       return;
     }
+    if (options.fillViewport && !options.fillViewport()) {
+      containerHeight.value = 'auto';
+      return;
+    }
 
     const top = el.getBoundingClientRect().top;
-    const sponsorBar = document.querySelector('.sponsor-bar-container');
+    const root = el.closest?.('.scv-root') ?? document;
+    const sponsorBar = root.querySelector('.sponsor-bar-container');
     const reserved = (sponsorBar?.offsetHeight ?? 0) + 16;
     containerHeight.value = `${Math.max(120, Math.floor(window.innerHeight - top - reserved))}px`;
   }

@@ -1,9 +1,9 @@
 import { fetchTeamLogo } from '@/api/logoCache';
 import { formatCompType } from '@/utils/formatCompType.js';
 import { formatDateTime, formatNevoboDate } from '@/utils/formatDateType.js';
-import { rowId, inWindow } from './shared';
+import { dateFields, inWindow, rowId, sideFields } from './shared';
 
-export const processSportlinkProxyData = async (data, fetchType, dateThreshold, now, appCreds) => {
+export const processSportlinkProxyData = async (data, fetchType, dateThreshold, now, appCreds, config = null) => {
   try {
     const items = (fetchType === 'info' ? data.ProgramItemMatchClub : data.MatchResult) ?? [];
 
@@ -16,6 +16,7 @@ export const processSportlinkProxyData = async (data, fetchType, dateThreshold, 
         const match = fetchType === 'info' ? item.Match : item;
         const homeLogo = match.HomeTeam?.Club?.ClubLogo;
         const awayLogo = match.AwayTeam?.Club?.ClubLogo;
+        const clubId = config?.clubId ? String(config.clubId) : null;
 
         const result = {
           id: rowId(match.PublicMatchId ?? match.MatchId, match.MatchDateTime, match.HomeTeam?.TeamName, match.AwayTeam?.TeamName),
@@ -25,6 +26,7 @@ export const processSportlinkProxyData = async (data, fetchType, dateThreshold, 
           thuisteamlogo: homeLogo ? await fetchTeamLogo(homeLogo.Bucket, homeLogo.Hash, appCreds) : null,
           uitteamlogo: awayLogo ? await fetchTeamLogo(awayLogo.Bucket, awayLogo.Hash, appCreds) : null,
           competitiesoort: formatCompType(match.Pool?.CompetitionKind),
+          ...dateFields(match.MatchDateTime),
         };
 
         if (fetchType === 'results') {
@@ -34,6 +36,16 @@ export const processSportlinkProxyData = async (data, fetchType, dateThreshold, 
           result.datumopgemaakt = formatNevoboDate(match.MatchDateTime);
         }
 
+        Object.assign(
+          result,
+          sideFields({
+            homeIsOwn: !!clubId && String(match.HomeTeam?.Club?.ClubId) === clubId,
+            awayIsOwn: !!clubId && String(match.AwayTeam?.Club?.ClubId) === clubId,
+            home: result.thuisteam,
+            away: result.uitteam,
+            score: result.uitslag,
+          })
+        );
         return result;
       })
     );

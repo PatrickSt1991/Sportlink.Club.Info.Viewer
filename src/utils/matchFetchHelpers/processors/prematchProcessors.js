@@ -3,10 +3,10 @@ import { formatCompType } from '@/utils/formatCompType.js';
 import { formatTime } from '@/utils/formatDateType.js';
 import { formatKleedkamer, formatVeld } from '@/utils/formatUtils.js';
 import { getMatchFacilityUrl } from '../urlBuilders';
-import { rowId, inPreMatchWindow } from './shared';
+import { dateFields, inPreMatchWindow, normalizeOffset, rowId } from './shared';
 
-/** Sportlink returns offsets like +0200; make them ISO (+02:00) for Date parsing. */
-const normalizeOffset = (value) => String(value).replace(/([+-])(\d{2})(\d{2})$/, '$1$2:$3');
+/** The pre-match screen only lists home matches. */
+const homeMatch = (home, away) => ({ kant: 'thuis', eigenTeam: home, tegenstander: away, resultaat: null });
 
 export const processPreMatchSportlinkApiData = (data, from, to, config) => {
   try {
@@ -23,6 +23,10 @@ export const processPreMatchSportlinkApiData = (data, from, to, config) => {
         kleedkamerthuisteam: formatKleedkamer(match.kleedkamerthuisteam),
         kleedkameruitteam: formatKleedkamer(match.kleedkameruitteam),
         veld: formatVeld(match.veld),
+        thuisteamlogo: match.thuisteamlogo,
+        uitteamlogo: match.uitteamlogo,
+        ...dateFields(match.wedstrijddatum),
+        ...homeMatch(match.thuisteam, match.uitteam),
       }));
   } catch (error) {
     console.error('Unexpected data format on Sportlink API:', error);
@@ -56,6 +60,8 @@ export const processPreMatchSportlinkProxyData = async (data, from, to, config, 
           uitteam: match.AwayTeam?.TeamName,
           kleedkameruitteam: formatKleedkamer(details?.AwayDressingRoom),
           veld: formatVeld(details?.SubFacilityName),
+          ...dateFields(match.MatchDateTime),
+          ...homeMatch(match.HomeTeam?.TeamName, match.AwayTeam?.TeamName),
         };
       })
     );
@@ -85,6 +91,8 @@ export const processPreMatchNevoboProxyData = (data, from, to, config) => {
           kleedkameruitteam: formatKleedkamer(null),
           veld: match._embedded.speelveld?.aanduiding || 'Onbekend',
           competitiesoort: formatCompType(match._embedded?.poule?._embedded?.regio?.omschrijving || ''),
+          ...dateFields(match.tijd),
+          ...homeMatch(home.naam, away.naam),
         };
       });
   } catch (error) {
