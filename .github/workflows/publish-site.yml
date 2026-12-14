@@ -2,7 +2,7 @@ name: Publish site
 
 # Builds the web app for every release and publishes the build output to the
 # `site` branch. The hosting (Plesk → Git) tracks that branch and deploys it to
-# https://clubinfoboard.madebypatrick.nl/ when GitHub calls its webhook.
+# https://clubscherm.madebypatrick.nl/ when GitHub calls its webhook.
 
 on:
   push:
