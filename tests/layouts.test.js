@@ -157,6 +157,8 @@ describe('style settings', () => {
     expect(wrapper.find('.theme-preview .matchEntry:not(.match-header)').exists()).toBe(true);
     expect(wrapper.find('.theme-preview .scv-topbar').text()).toContain('aankomende 7 dagen');
     expect(wrapper.find('.columns-table').exists()).toBe(true);
+    // The settings page uses its own plain backdrop, not the classic photo.
+    expect(document.documentElement.getAttribute('style')).toMatch(/background: (rgb\(238, 242, 247\)|#eef2f7)/);
 
     await wrapper.find('#scv-theme').setValue('modern');
     await flushPromises();

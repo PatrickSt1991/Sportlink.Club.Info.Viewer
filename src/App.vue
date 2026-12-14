@@ -28,7 +28,11 @@ const { config } = useConfigStore();
 const { theme, scheme, layout, vars, systemDark } = useTheme(config);
 
 // Background image (classic) or plain canvas (other styles), kept in step with the theme.
-watch([theme, scheme], () => applyBackground(config, systemDark.value), { immediate: true });
+watch(
+  [theme, scheme, () => route.name],
+  () => applyBackground(config, systemDark.value, { settings: route.name === 'Settings' }),
+  { immediate: true }
+);
 
 const pageTitle = computed(() => {
   switch (route.name) {

@@ -552,6 +552,17 @@ button:focus-visible {
   border-radius: var(--scv-radius);
   box-shadow: var(--scv-shadow);
 }
+/* The settings page has its own backdrop; the footer just sits on it. */
+.scv-root[data-scv-screen="Settings"] .sponsor-bar-container {
+  margin-top: 0;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+.scv-root[data-scv-screen="Settings"] .copyright,
+.scv-root[data-scv-screen="Settings"] .copyright a {
+  color: #64748b;
+}
 
 .sponsor-bar {
   display: flex;
