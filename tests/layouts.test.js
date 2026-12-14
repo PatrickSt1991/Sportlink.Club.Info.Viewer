@@ -155,15 +155,19 @@ describe('style settings', () => {
     const wrapper = await boot('/settings');
 
     expect(wrapper.find('.theme-preview .matchEntry:not(.match-header)').exists()).toBe(true);
+    expect(wrapper.find('.theme-preview .scv-topbar').text()).toContain('aankomende 7 dagen');
+    expect(wrapper.find('.columns-table').exists()).toBe(true);
 
     await wrapper.find('#scv-theme').setValue('modern');
     await flushPromises();
     expect(wrapper.find('.scv-root').attributes('data-scv-theme')).toBe('modern');
-    expect(wrapper.findAll('.theme-preview .scv-card')).toHaveLength(2);
+    expect(wrapper.findAll('.theme-preview .scv-card')).toHaveLength(3);
+    // Column colours only apply to the classic style.
+    expect(wrapper.find('.columns-table').exists()).toBe(false);
 
     await wrapper.find('#scv-layout').setValue('list');
     await flushPromises();
-    expect(wrapper.findAll('.theme-preview .scv-list-item')).toHaveLength(2);
+    expect(wrapper.findAll('.theme-preview .scv-list-item')).toHaveLength(3);
     wrapper.unmount();
   });
 });

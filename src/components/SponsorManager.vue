@@ -1,5 +1,5 @@
 <template>
-    <div class="sponsor-container" id="configTop" style="max-width: 700px;">
+    <div class="sponsor-container">
       <div class="support-section">
         <p class="support-title">Ondersteun het project</p>
         <div class="support-body">
@@ -76,12 +76,15 @@
   
   <style scoped>
   .sponsor-container {
-    padding: 24px 20px;
-    width: 100%;
-    max-width: 700px;
-    background: rgba(255, 255, 255, 0.94);
-    color: #1e293b;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+  box-sizing: border-box;
+  padding: 24px;
+  width: 100%;
+  background: #ffffff;
+  color: #1e293b;
+  text-align: left;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 6px 20px rgba(15, 23, 42, 0.08);
   }
 
   h2 {

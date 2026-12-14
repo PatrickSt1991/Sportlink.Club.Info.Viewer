@@ -1,89 +1,69 @@
 <template>
-  <div class="button-group">
+  <nav class="button-group" aria-label="Naar de schermen">
     <router-link to="/prematch-info" custom v-slot="{ navigate }">
-      <button @click="navigate">Snel naar Wedstrijd Informatie</button>
+      <button type="button" @click="navigate">Wedstrijdinformatie</button>
     </router-link>
-      
-    <router-link to="/match-results" custom v-slot="{ navigate }">
-      <button @click="navigate">Snel naar Wedstrijd Uitslagen</button>
-    </router-link>
-      
     <router-link to="/match-info" custom v-slot="{ navigate }">
-      <button @click="navigate">Ga naar Wedstrijd Programma</button>
+      <button type="button" @click="navigate">Programma</button>
     </router-link>
-
-    <a href="https://sportlinkclubinfoviewer.readthedocs.io/" target="_blank" rel="noopener">
-      <button>Ga naar Documentatie / Handleiding</button>
-    </a>
-  </div>
+    <router-link to="/match-results" custom v-slot="{ navigate }">
+      <button type="button" @click="navigate">Uitslagen</button>
+    </router-link>
+    <router-link to="/next-match" custom v-slot="{ navigate }">
+      <button type="button" @click="navigate">Volgende wedstrijd</button>
+    </router-link>
+    <a href="https://sportlinkclubinfoviewer.readthedocs.io/" target="_blank" rel="noopener" class="docs-link">Handleiding ↗</a>
+  </nav>
 </template>
-    
+
 <style scoped>
+/* Margins instead of gap: the Samsung TV browser (Chromium 56) has no flexbox gap. */
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  margin: -4px;
+}
+
+.button-group > * {
+  margin: 4px;
+}
+
+.button-group button {
+  padding: 9px 16px;
+  border: none;
+  border-radius: 999px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 0.9em;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(37, 99, 235, 0.25);
+}
+
+.button-group button:hover {
+  background: #1d4ed8;
+}
+
+.docs-link {
+  padding: 9px 14px;
+  border-radius: 999px;
+  color: #1e293b;
+  font-size: 0.9em;
+  font-weight: 600;
+  border: 1px solid rgba(15, 23, 42, 0.15);
+  background: #ffffff;
+}
+
+.docs-link:hover {
+  background: #f1f5f9;
+}
+
+@media (max-width: 700px) {
   .button-group {
-    display: flex;
-    gap: 10px;
-    width: 100%;
-    justify-content: center;
-    flex-wrap: wrap;
-    padding: 4px 0;
+    justify-content: flex-start;
   }
-
-  .button-group button {
-    padding: 11px 22px;
-    border: none;
-    border-radius: 10px;
-    font-size: 0.92em;
-    font-weight: 600;
-    font-family: inherit;
-    cursor: pointer;
-    transition:
-      background  0.20s ease,
-      box-shadow  0.20s ease,
-      transform   0.16s ease;
-    min-width: 190px;
-    letter-spacing: 0.01em;
-  }
-
-  /* First three = nav links: solid primary */
-  .button-group > *:not(:last-child) button {
-    background: #2563eb;
-    color: #fff;
-    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.22);
-  }
-
-  .button-group > *:not(:last-child) button:hover {
-    background: #1d4ed8;
-    box-shadow: 0 4px 16px rgba(37, 99, 235, 0.35);
-    transform: translateY(-2px);
-  }
-
-  /* Last = docs link: ghost / outline */
-  .button-group > *:last-child button {
-    background: rgba(255, 255, 255, 0.88);
-    color: #1e293b;
-    border: 1.5px solid rgba(0, 0, 0, 0.12);
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
-  }
-
-  .button-group > *:last-child button:hover {
-    background: rgba(255, 255, 255, 0.98);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
-    transform: translateY(-2px);
-  }
-
-  .button-group button:active {
-    transform: translateY(0);
-  }
-
-  @media (max-width: 600px) {
-    .button-group {
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .button-group button {
-      width: 100%;
-      max-width: 300px;
-    }
-  }
+}
 </style>

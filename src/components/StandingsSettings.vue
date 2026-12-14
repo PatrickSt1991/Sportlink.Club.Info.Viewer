@@ -235,12 +235,15 @@ function validateHex(field, fallback) {
 
 <style scoped>
 .standings-container {
-  padding: 24px 20px;
+  box-sizing: border-box;
+  padding: 24px;
   width: 100%;
-  max-width: 460px;
-  background: rgba(255, 255, 255, 0.94);
+  background: #ffffff;
   color: #1e293b;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+  text-align: left;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 6px 20px rgba(15, 23, 42, 0.08);
 }
 
 h2 {
