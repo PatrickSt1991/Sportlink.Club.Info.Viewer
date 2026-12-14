@@ -3,7 +3,7 @@
 <img src="https://github.com/PatrickSt1991/Sportlink.Club.Info.Viewer/blob/main/.screenshots/sport-team-manager-logo.svg" width="250" height="250" />
 
 Welkom bij **Sportlink Club Viewer** – dé oplossing voor sportverenigingen om wedstrijdinformatie real-time en overzichtelijk te tonen op schermen binnen de club, zoals in de kantine of op een Smart TV.   
-Neem een kijkje in de [online versie](https://clubinfoboard.madebypatrick.nl/)
+Neem een kijkje in de [online versie](https://clubscherm.madebypatrick.nl/)
 ---
 
 ## ⚙️ Wat is Sportlink Club Viewer?
@@ -57,7 +57,7 @@ De app is geoptimaliseerd voor gebruik op Smart TV's, tablets én computers of l
 
 ### 🌐 Online (gehoste versie)
 
-Gebruik de [online versie](https://clubinfoboard.madebypatrick.nl/) direct in je browser.  
+Gebruik de [online versie](https://clubscherm.madebypatrick.nl/) direct in je browser.  
 ✅ Altijd up-to-date  
 ✅ Geen installatie nodig  
 ❌ Geen offline ondersteuning  
