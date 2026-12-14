@@ -17,7 +17,8 @@
       </div>
     </div>
     <p class="copyright">
-      <a href="https://github.com/PatrickSt1991" target="_blank">© {{ year }} Patrick Stel. <br/> Vrijgegeven onder de MIT-licentie..</a>
+      <a href="https://github.com/PatrickSt1991" target="_blank">© {{ year }} Patrick Stel. <br/> Vrijgegeven onder de MIT-licentie.</a>
+      <span class="app-version">v{{ APP_VERSION }}</span>
     </p>
   </div>
 </template>
@@ -26,6 +27,7 @@
 import { ref, computed, onMounted, onUnmounted } from 'vue';
 import { useConfigStore } from '@/stores/configStore';
 import { useSponsorStore } from '@/stores/sponsorStore';
+import { APP_VERSION } from '@/config';
 
 const sponsorStore = useSponsorStore();
 const { config } = useConfigStore();
